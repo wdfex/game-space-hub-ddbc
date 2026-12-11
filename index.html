@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>游戏空间 · 找到下一款让你舍不得关的游戏</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0a0c16;--bg2:#111527;--card:#151a2e;--line:#252c48;--txt:#e9edf9;--muted:#8d97b6;--c1:#4ce0d2;--c2:#8b6cff;--r:16px}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;background-image:radial-gradient(900px 500px at 12% -10%,rgba(139,108,255,.22),transparent 70%),radial-gradient(700px 420px at 92% 0%,rgba(76,224,210,.14),transparent 70%);background-repeat:no-repeat}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:20;background:rgba(10,12,22,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.5px;font-size:17px}
+.logo i{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,var(--c1),var(--c2));display:grid;place-items:center;font-style:normal;font-size:14px}
+.links{display:flex;gap:26px;font-size:14.5px;color:var(--muted)}
+.links a{transition:color .2s}
+.links a:hover{color:var(--c1)}
+.hero{padding:78px 0 64px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--c1);border:1px solid rgba(76,224,210,.35);background:rgba(76,224,210,.08);padding:5px 13px;border-radius:99px;margin-bottom:22px}
+h1{font-size:clamp(30px,5.2vw,50px);line-height:1.22;letter-spacing:-.5px;font-weight:800;max-width:14em}
+h1 em{font-style:normal;background:linear-gradient(100deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin-top:18px;max-width:36em;color:var(--muted);font-size:17px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{padding:12px 24px;border-radius:12px;font-weight:600;font-size:15px;transition:transform .18s,box-shadow .25s,background .2s;display:inline-block}
+.btn.p{background:linear-gradient(120deg,var(--c1),var(--c2));color:#0a0c16;box-shadow:0 10px 26px -10px rgba(76,224,210,.65)}
+.btn.p:hover{transform:translateY(-2px);box-shadow:0 16px 32px -12px rgba(139,108,255,.8)}
+.btn.g{border:1px solid var(--line);color:var(--txt);background:rgba(255,255,255,.03)}
+.btn.g:hover{background:rgba(255,255,255,.08);transform:translateY(-2px)}
+section{padding:52px 0}
+.head{margin-bottom:30px}
+.head h2{font-size:clamp(21px,3vw,27px);font-weight:800;letter-spacing:-.2px}
+.head p{color:var(--muted);font-size:15px;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:linear-gradient(180deg,var(--card),#12162a);border:1px solid var(--line);border-radius:var(--r);padding:24px;transition:transform .22s,border-color .22s,box-shadow .28s}
+.card:hover{transform:translateY(-5px);border-color:rgba(76,224,210,.45);box-shadow:0 20px 40px -22px rgba(76,224,210,.55)}
+.icon{font-size:26px;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(139,108,255,.14);margin-bottom:16px}
+.card h3{font-size:17.5px;font-weight:700;margin-bottom:8px}
+.card p{color:var(--muted);font-size:14.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{font-size:12px;color:var(--c1);background:rgba(76,224,210,.1);border:1px solid rgba(76,224,210,.25);padding:3px 10px;border-radius:99px}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.mini{background:rgba(255,255,255,.026);border:1px solid var(--line);border-left:3px solid var(--c2);border-radius:12px;padding:20px 22px;transition:background .2s}
+.mini:hover{background:rgba(255,255,255,.06)}
+.mini h4{font-size:16px;margin-bottom:7px}
+.mini p{color:var(--muted);font-size:14px}
+.posts{display:flex;flex-direction:column;gap:12px}
+.post{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:border-color .2s,transform .2s}
+.post:hover{border-color:rgba(139,108,255,.5);transform:translateX(4px)}
+.ava{flex:0 0 40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:16px;background:linear-gradient(135deg,rgba(76,224,210,.28),rgba(139,108,255,.28))}
+.post b{font-size:14.5px;display:block;margin-bottom:3px}
+.post span{color:var(--muted);font-size:14px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:32px 0 44px;color:var(--muted);font-size:13.5px}
+.fbox{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+@media(max-width:720px){.links{display:none}.hero{padding:52px 0 40px}section{padding:38px 0}.post:hover{transform:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<nav>
+<a class="logo" href="#top"><i>🎮</i>游戏空间</a>
+<div class="links">
+<a href="#games">游戏库</a>
+<a href="#why">为什么来这</a>
+<a href="#talk">玩家动态</a>
+</div>
+</nav>
+</div>
+</header>
+<main id="top">
+<div class="wrap hero">
+<div class="tag">🎯 每周整理 · 只挑真正玩得下去的</div>
+<h1>找到下一款<em>让你舍不得关</em>的游戏</h1>
+<p class="lead">这里没有堆成山的排行榜，只有一份被反复筛过的游戏清单——玩法、节奏、上手难度都写清楚，看完就知道适不适合自己。</p>
+<div class="btns">
+<a class="btn p" href="#games">逛逛游戏库</a>
+<a class="btn g" href="#talk">看看玩家在聊什么</a>
+</div>
+</div>
+<section id="games">
+<div class="wrap">
+<div class="head">
+<h2>游戏库</h2>
+<p>四款不同性子，从三分钟一局到一整晚的沉浸。</p>
+</div>
+<div class="grid">
+<div class="card">
+<div class="icon">🎯</div>
+<h3>霓虹突围</h3>
+<p>弹幕射击。在密集的弹幕里找缝隙，一局三分钟，手感和节奏都非常紧，适合摸鱼时来一把。</p>
+<div class="chips"><span class="chip">射击</span><span class="chip">单机</span><span class="chip">上手快</span></div>
+</div>
+<div class="card">
+<div class="icon">🧩</div>
+<h3>方块工坊</h3>
+<p>解谜建造。拆开机关再重装结构，每一关都在教你一条新规则，节奏慢但后劲很足。</p>
+<div class="chips"><span class="chip">解谜</span><span class="chip">建造</span><span class="chip">慢节奏</span></div>
+</div>
+<div class="card">
+<div class="icon">🌲</div>
+<h3>林间信札</h3>
+<p>叙事冒险。一封信、一条小径、一整片会回应你的森林，适合想安静待一会儿的晚上。</p>
+<div class="chips"><span class="chip">叙事</span><span class="chip">探索</span><span class="chip">治愈</span></div>
+</div>
+<div class="card">
+<div class="icon">⚔️</div>
+<h3>余烬远征</h3>
+<p>策略角色扮演。带着有限补给深入废墟，每一步都要算清楚，失败一次就学会一次。</p>
+<div class="chips"><span class="chip">策略</span><span class="chip">Roguelike</span><span class="chip">有难度</span></div>
+</div>
+</div>
+</div>
+</section>
+<section id="why">
+<div class="wrap">
+<div class="head">
+<h2>为什么在这里翻游戏</h2>
+<p>尽量少绕弯，把该说的信息一次说完。</p>
+</div>
+<div class="why">
+<div class="mini">
+<h4>写的都是玩过的</h4>
+<p>每条介绍都来自实际游玩的感受，优点和别踩的坑一起写，不刷分也不吹。</p>
+</div>
+<div class="mini">
+<h4>标清楚节奏和难度</h4>
+<p>一局多久、能不能随时退出、吃不吃操作，先看清楚再决定要不要入。</p>
+</div>
+<div class="mini">
+<h4>页面干净</h4>
+<p>没有弹窗、没有自动播放的声音、没有层层叠叠的跳转，打开就能直接看。</p>
+</div>
+</div>
+</div>
+</section>
+<section id="talk">
+<div class="wrap">
+<div class="head">
+<h2>玩家动态</h2>
+<p>最近大家在聊的几件小事。</p>
+</div>
+<div class="posts">
+<div class="post"><div class="ava">🐟</div><div><b>阿澈</b><span>霓虹突围第三关的弹幕缝隙我摸了两天才看懂，现在能连着过三轮了。</span></div></div>
+<div class="post"><div class="ava">🧱</div><div><b>小满</b><span>方块工坊建议先别急着通关，把前五关的结构反过来搭一遍，思路会清楚很多。</span></div></div>
+<div class="post"><div class="ava">🌙</div><div><b>夜行人</b><span>林间信札适合关灯戴耳机慢慢走，第二段语音听完我坐着发了会儿呆。</span></div></div>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap fbox">
+<span>游戏空间 · 玩家自己整理的一份游戏清单</span>
+<span>内容随版本更新同步调整</span>
+</div>
+</footer>
+</body>
+</html>
